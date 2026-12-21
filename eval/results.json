@@ -1,0 +1,520 @@
+{
+ "k": 10,
+ "summary": {
+  "bm25": {
+   "n": 50,
+   "hit@1": 0.5,
+   "hit@5": 0.86,
+   "mrr@10": 0.645,
+   "item@1": 0.7
+  },
+  "bm25/lexical": {
+   "n": 26,
+   "hit@1": 0.577,
+   "hit@5": 1.0,
+   "mrr@10": 0.728,
+   "item@1": 0.654
+  },
+  "bm25/paraphrase": {
+   "n": 24,
+   "hit@1": 0.417,
+   "hit@5": 0.708,
+   "mrr@10": 0.556,
+   "item@1": 0.75
+  },
+  "dense": {
+   "n": 50,
+   "hit@1": 0.54,
+   "hit@5": 0.9,
+   "mrr@10": 0.699,
+   "item@1": 0.76
+  },
+  "dense/lexical": {
+   "n": 26,
+   "hit@1": 0.615,
+   "hit@5": 0.885,
+   "mrr@10": 0.74,
+   "item@1": 0.654
+  },
+  "dense/paraphrase": {
+   "n": 24,
+   "hit@1": 0.458,
+   "hit@5": 0.917,
+   "mrr@10": 0.655,
+   "item@1": 0.875
+  },
+  "hybrid": {
+   "n": 50,
+   "hit@1": 0.58,
+   "hit@5": 0.92,
+   "mrr@10": 0.721,
+   "item@1": 0.72
+  },
+  "hybrid/lexical": {
+   "n": 26,
+   "hit@1": 0.654,
+   "hit@5": 0.962,
+   "mrr@10": 0.785,
+   "item@1": 0.692
+  },
+  "hybrid/paraphrase": {
+   "n": 24,
+   "hit@1": 0.5,
+   "hit@5": 0.875,
+   "mrr@10": 0.653,
+   "item@1": 0.75
+  }
+ },
+ "questions": [
+  {
+   "id": "aapl-01",
+   "type": "paraphrase",
+   "relevant_chunks": 4,
+   "of_chunks": 200,
+   "bm25": 8,
+   "dense": 5,
+   "hybrid": 1
+  },
+  {
+   "id": "aapl-02",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 200,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "aapl-03",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 200,
+   "bm25": 2,
+   "dense": 3,
+   "hybrid": 2
+  },
+  {
+   "id": "aapl-04",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 200,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "aapl-05",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 200,
+   "bm25": null,
+   "dense": 1,
+   "hybrid": 10
+  },
+  {
+   "id": "msft-06",
+   "type": "paraphrase",
+   "relevant_chunks": 4,
+   "of_chunks": 267,
+   "bm25": 6,
+   "dense": 2,
+   "hybrid": 6
+  },
+  {
+   "id": "msft-07",
+   "type": "lexical",
+   "relevant_chunks": 3,
+   "of_chunks": 267,
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "msft-08",
+   "type": "lexical",
+   "relevant_chunks": 6,
+   "of_chunks": 267,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "msft-09",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 267,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "msft-10",
+   "type": "lexical",
+   "relevant_chunks": 3,
+   "of_chunks": 267,
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 2
+  },
+  {
+   "id": "nvda-11",
+   "type": "lexical",
+   "relevant_chunks": 12,
+   "of_chunks": 279,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 2
+  },
+  {
+   "id": "nvda-12",
+   "type": "paraphrase",
+   "relevant_chunks": 2,
+   "of_chunks": 279,
+   "bm25": 2,
+   "dense": null,
+   "hybrid": 5
+  },
+  {
+   "id": "nvda-13",
+   "type": "lexical",
+   "relevant_chunks": 1,
+   "of_chunks": 279,
+   "bm25": 4,
+   "dense": null,
+   "hybrid": 6
+  },
+  {
+   "id": "nvda-14",
+   "type": "paraphrase",
+   "relevant_chunks": 5,
+   "of_chunks": 279,
+   "bm25": 10,
+   "dense": 1,
+   "hybrid": 2
+  },
+  {
+   "id": "nvda-15",
+   "type": "paraphrase",
+   "relevant_chunks": 3,
+   "of_chunks": 279,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "jpm-16",
+   "type": "lexical",
+   "relevant_chunks": 4,
+   "of_chunks": 913,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "jpm-17",
+   "type": "paraphrase",
+   "relevant_chunks": 14,
+   "of_chunks": 913,
+   "bm25": 1,
+   "dense": 7,
+   "hybrid": 5
+  },
+  {
+   "id": "jpm-18",
+   "type": "lexical",
+   "relevant_chunks": 11,
+   "of_chunks": 913,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 2
+  },
+  {
+   "id": "jpm-19",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 913,
+   "bm25": null,
+   "dense": 1,
+   "hybrid": 4
+  },
+  {
+   "id": "jpm-20",
+   "type": "lexical",
+   "relevant_chunks": 3,
+   "of_chunks": 913,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "tsla-21",
+   "type": "paraphrase",
+   "relevant_chunks": 5,
+   "of_chunks": 339,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "tsla-22",
+   "type": "paraphrase",
+   "relevant_chunks": 4,
+   "of_chunks": 339,
+   "bm25": 5,
+   "dense": 1,
+   "hybrid": 2
+  },
+  {
+   "id": "tsla-23",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 339,
+   "bm25": 3,
+   "dense": 1,
+   "hybrid": 2
+  },
+  {
+   "id": "tsla-24",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 339,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "tsla-25",
+   "type": "paraphrase",
+   "relevant_chunks": 2,
+   "of_chunks": 339,
+   "bm25": 4,
+   "dense": 3,
+   "hybrid": 2
+  },
+  {
+   "id": "amzn-26",
+   "type": "lexical",
+   "relevant_chunks": 11,
+   "of_chunks": 242,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "amzn-27",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 242,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "amzn-28",
+   "type": "lexical",
+   "relevant_chunks": 1,
+   "of_chunks": 242,
+   "bm25": 4,
+   "dense": 8,
+   "hybrid": 5
+  },
+  {
+   "id": "amzn-29",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 242,
+   "bm25": 4,
+   "dense": 8,
+   "hybrid": 5
+  },
+  {
+   "id": "amzn-30",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 242,
+   "bm25": null,
+   "dense": 2,
+   "hybrid": 6
+  },
+  {
+   "id": "ko-31",
+   "type": "paraphrase",
+   "relevant_chunks": 4,
+   "of_chunks": 506,
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "ko-32",
+   "type": "lexical",
+   "relevant_chunks": 41,
+   "of_chunks": 506,
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "ko-33",
+   "type": "lexical",
+   "relevant_chunks": 8,
+   "of_chunks": 506,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "ko-34",
+   "type": "paraphrase",
+   "relevant_chunks": 3,
+   "of_chunks": 506,
+   "bm25": 1,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "ko-35",
+   "type": "lexical",
+   "relevant_chunks": 7,
+   "of_chunks": 506,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "cvx-36",
+   "type": "paraphrase",
+   "relevant_chunks": 6,
+   "of_chunks": 391,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "cvx-37",
+   "type": "lexical",
+   "relevant_chunks": 15,
+   "of_chunks": 391,
+   "bm25": 1,
+   "dense": 4,
+   "hybrid": 1
+  },
+  {
+   "id": "cvx-38",
+   "type": "paraphrase",
+   "relevant_chunks": 1,
+   "of_chunks": 391,
+   "bm25": null,
+   "dense": 1,
+   "hybrid": 4
+  },
+  {
+   "id": "cvx-39",
+   "type": "paraphrase",
+   "relevant_chunks": 3,
+   "of_chunks": 391,
+   "bm25": 2,
+   "dense": 5,
+   "hybrid": 3
+  },
+  {
+   "id": "cvx-40",
+   "type": "lexical",
+   "relevant_chunks": 1,
+   "of_chunks": 391,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "pfe-41",
+   "type": "lexical",
+   "relevant_chunks": 7,
+   "of_chunks": 536,
+   "bm25": 2,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "pfe-42",
+   "type": "paraphrase",
+   "relevant_chunks": 9,
+   "of_chunks": 536,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "pfe-43",
+   "type": "lexical",
+   "relevant_chunks": 11,
+   "of_chunks": 536,
+   "bm25": 4,
+   "dense": 4,
+   "hybrid": 3
+  },
+  {
+   "id": "pfe-44",
+   "type": "paraphrase",
+   "relevant_chunks": 11,
+   "of_chunks": 536,
+   "bm25": 2,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "pfe-45",
+   "type": "lexical",
+   "relevant_chunks": 13,
+   "of_chunks": 536,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "wmt-46",
+   "type": "lexical",
+   "relevant_chunks": 10,
+   "of_chunks": 310,
+   "bm25": 3,
+   "dense": 2,
+   "hybrid": 1
+  },
+  {
+   "id": "wmt-47",
+   "type": "lexical",
+   "relevant_chunks": 11,
+   "of_chunks": 310,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "wmt-48",
+   "type": "paraphrase",
+   "relevant_chunks": 5,
+   "of_chunks": 310,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  },
+  {
+   "id": "wmt-49",
+   "type": "lexical",
+   "relevant_chunks": 2,
+   "of_chunks": 310,
+   "bm25": 4,
+   "dense": 1,
+   "hybrid": 2
+  },
+  {
+   "id": "wmt-50",
+   "type": "paraphrase",
+   "relevant_chunks": 15,
+   "of_chunks": 310,
+   "bm25": 1,
+   "dense": 1,
+   "hybrid": 1
+  }
+ ]
+}

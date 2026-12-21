@@ -173,33 +173,33 @@ class EdgarClient:
     async def list_filings(
         self, company: Company, forms: list[str] | None = None, limit: int = 20
     ) -> list[Filing]:
-        data = await self._get(f"{SEC_DATA}/submissions/CIK{company.cik10}.json", as_json=True)
-        recent = data["filings"]["recent"]
+        data = await self._submissions(company)
         wanted = {f.upper() for f in forms} if forms else None
         out: list[Filing] = []
-        for i, form in enumerate(recent["form"]):
-            if wanted and form.upper() not in wanted:
+        for f in _filings_in(company, data["filings"]["recent"]):
+            if wanted and f.form.upper() not in wanted:
                 continue
-            out.append(
-                Filing(
-                    cik=company.cik,
-                    accession_number=recent["accessionNumber"][i],
-                    form=form,
-                    filing_date=recent["filingDate"][i],
-                    report_date=recent["reportDate"][i],
-                    primary_document=recent["primaryDocument"][i],
-                    description=recent["primaryDocDescription"][i],
-                )
-            )
+            out.append(f)
             if len(out) >= limit:
                 break
         return out
 
+    async def _submissions(self, company: Company) -> dict[str, Any]:
+        return await self._get(f"{SEC_DATA}/submissions/CIK{company.cik10}.json", as_json=True)
+
     async def get_filing(self, company: Company, accession_number: str) -> Filing:
-        for f in await self.list_filings(company, limit=1000):
+        # Prolific filers (banks issuing structured notes) file tens of thousands
+        # of documents, so scan every recent row, then EDGAR's older pages.
+        data = await self._submissions(company)
+        for f in _filings_in(company, data["filings"]["recent"]):
             if f.accession_number == accession_number:
                 return f
-        raise EdgarError(f"Filing {accession_number} not found in the recent filings of {company.name}")
+        for page in data["filings"].get("files", []):
+            table = await self._get(f"{SEC_DATA}/submissions/{page['name']}", as_json=True)
+            for f in _filings_in(company, table):
+                if f.accession_number == accession_number:
+                    return f
+        raise EdgarError(f"Filing {accession_number} not found among the filings of {company.name}")
 
     async def latest_filing(self, company: Company, form: str) -> Filing:
         filings = await self.list_filings(company, forms=[form], limit=1)
@@ -238,3 +238,17 @@ def search_companies(companies: Any, query: str, limit: int = 10) -> list[Compan
         scored.append((score, c))
     scored.sort(key=lambda s: -s[0])
     return [c for _, c in scored[:limit]]
+
+
+def _filings_in(company: Company, table: dict[str, list[Any]]):
+    """Rows of a submissions table (column lists) as Filing objects, newest first."""
+    for i, form in enumerate(table["form"]):
+        yield Filing(
+            cik=company.cik,
+            accession_number=table["accessionNumber"][i],
+            form=form,
+            filing_date=table["filingDate"][i],
+            report_date=table["reportDate"][i],
+            primary_document=table["primaryDocument"][i],
+            description=table["primaryDocDescription"][i],
+        )
